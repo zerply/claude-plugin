@@ -1,6 +1,6 @@
 # Zerply for Claude
 
-![Zerply](assets/icon.png)
+![Zerply](.claude-plugin/icon.png)
 
 Zerply shows how ChatGPT, Claude, Gemini, Perplexity, Copilot and Google AI answers talk about your brand. This plugin brings your Zerply workspace into Claude. Ask for an AI visibility report, find pages that AI answers cite less and less, manage the prompts Zerply tracks, run an agency pitch scan, or write and publish blogs and landing pages on your Foundry site.
 

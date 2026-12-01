@@ -23,12 +23,9 @@
     "landing-pages",
     "agency"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://zerply.ai/docs/mcp/",
   "supportUrl": "https://github.com/zerply/claude-plugin/issues",
   "privacyPolicyUrl": "https://zerply.ai/privacy-policy/",
-  "termsOfServiceUrl": "https://zerply.ai/terms-of-service/",
-  "network": {
-    "hosts": ["api.zerply.ai"]
-  }
+  "termsOfServiceUrl": "https://zerply.ai/terms-of-service/"
 }

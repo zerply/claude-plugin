@@ -80,7 +80,7 @@ Set on `[data-foundry-tenant]`. Landing pages use them too.
 
 Light theme inverts the footer logo so dark marks stay visible on the dark bar. Dark theme shows the uploaded logo as-is. Override with `--foundry-footer-logo-filter: none`. A logo for dark backgrounds, uploaded under Branding, shows in the footer as-is.
 
-## Pages — `[data-foundry-page]`
+## Pages: `[data-foundry-page]`
 
 | Value | URL |
 | --- | --- |
@@ -92,17 +92,17 @@ Light theme inverts the footer logo so dark marks stay visible on the dark bar. 
 | `authors` | `/{base_path}/blog/authors` |
 | `author` | `/{base_path}/blog/authors/{username}` |
 
-## Header parts — `[data-foundry-region="header"]`
+## Header parts: `[data-foundry-region="header"]`
 
 `inner`, `brand`, `logo`, `site-name`, `nav`, `link`, `cta`, `search`, `search-form`, `menu-button`, `menu`
 
 With a logo for dark backgrounds, the header has two logos: `[data-foundry-logo="light"]` and `[data-foundry-logo="dark"]`.
 
-## Footer parts — `[data-foundry-region="footer"]`
+## Footer parts: `[data-foundry-region="footer"]`
 
 `inner`, `brand`, `logo`, `site-name`, `description`, `social`, `link-group`, `heading`, `link`, `bar`, `copyright`, `theme`, `credit`
 
-## Listing sections — `[data-foundry-section]`
+## Listing sections: `[data-foundry-section]`
 
 | Value | Where |
 | --- | --- |
@@ -117,7 +117,7 @@ Also: `[data-foundry-part="heading"]`, `subheading`, `recommended`, `category-pi
 
 Cards: `[data-foundry-card="blog|landing|author"]`
 
-## Blog post parts — `[data-foundry-page="blog-post"]`
+## Blog post parts: `[data-foundry-page="blog-post"]`
 
 `progress`, `heading`, `byline`, `cover`, `toc`, `body`, `faq`, `faq-item`, `author-card`, `sidebar`, `sidebar-cta`, `related`, `bottom-cta`, `tool-embed`, `preferred-source`
 

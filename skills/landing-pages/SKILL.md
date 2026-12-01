@@ -5,7 +5,7 @@ description: Build and change landing pages on the team's Zerply Foundry site as
 
 # Landing pages
 
-Use the Zerply connector. Run operations inside its `execute` tool with `await call_tool(name, params)`. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
+Use the Zerply connector. Run read operations inside its `execute` tool with `await call_tool(name, params)`. Call each operation that changes data as its own connector tool. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
 
 A Foundry landing page is a small React and Tailwind project. Foundry checks it against safety rules, bundles it and serves it on the team's domain. Saving creates a new version and does not change the live page. Publishing puts the latest version live.
 
@@ -37,27 +37,22 @@ For lead forms and CTAs, call `get_foundry_slots` and use the IDs it returns. Ch
 
 Keep a complete copy of every project file. In Claude Code, keep them in a local folder. Send all files on every call, keyed by path, for example `{"page.tsx": "...", "islands/Calculator.tsx": "..."}`.
 
-```python
-TEAM = 123
-FILES = {"page.tsx": "..."}
-res = await call_tool("build_landing_page", {"team_id": TEAM, "files": FILES})
-return {k: res[k] for k in ("ok", "errors", "warnings", "screenshots")}
-```
+Call the `build_landing_page` tool with `team_id` and `files`. It builds the page without saving it, and returns `ok`, `errors`, `warnings` and desktop and mobile `screenshots`.
 
 - Fix every item in `errors` and build again. Fix warnings when you can.
 - Look at the desktop and mobile `screenshots` if you can view images. Check layout, contrast, spacing and the mobile view. If you cannot view them, give the URLs to the user and ask them to check.
 
 ## 4. Save a version
 
-```python
-TEAM = 123
-FILES = {"page.tsx": "..."}
-return await call_tool("save_landing_page", {
-    "team_id": TEAM,
-    "files": FILES,
-    "title": "ROI calculator for agencies",
-    "message": "First version with calculator and lead form",
-})
+Call the `save_landing_page` tool. Example arguments:
+
+```json
+{
+  "team_id": 123,
+  "files": {"page.tsx": "..."},
+  "title": "ROI calculator for agencies",
+  "message": "First version with calculator and lead form"
+}
 ```
 
 Leave `landing_page_id` out and pass `title` to create a page. Pass `landing_page_id` to save a new version of an existing page. `message` is one short line for the version history. Foundry builds the files again before it saves.

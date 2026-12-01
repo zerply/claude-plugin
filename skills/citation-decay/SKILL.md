@@ -5,7 +5,7 @@ description: Find the pages that AI answers cite less and less, show which URLs 
 
 # Citation decay
 
-Use the Zerply connector. Run operations inside its `execute` tool with `await call_tool(name, params)`. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
+Use the Zerply connector. Run read operations inside its `execute` tool with `await call_tool(name, params)`. Call each operation that changes data as its own connector tool. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
 
 Zerply follows each URL that AI answers cite. For each URL it gives weekly citations, the days to reach the peak, the peak volume, the half-life after the peak, and a status:
 

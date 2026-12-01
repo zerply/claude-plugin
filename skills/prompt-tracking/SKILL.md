@@ -5,7 +5,7 @@ description: Manage the prompts that Zerply asks AI answer engines for a team. A
 
 # Tracked prompts
 
-Use the Zerply connector. Run operations inside its `execute` tool with `await call_tool(name, params)`. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
+Use the Zerply connector. Run read operations inside its `execute` tool with `await call_tool(name, params)`. Call each operation that changes data as its own connector tool. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
 
 A tracked prompt is a question that Zerply asks the AI platforms for a team. Each prompt has a funnel stage:
 
@@ -35,21 +35,19 @@ Page with `offset` until a page has fewer rows than `limit`. Use `status: "archi
 1. Get the prompts from the user: a list in chat, a pasted table, or a file. For a CSV or spreadsheet, map its columns to `prompt`, `tags`, `category`, `country` and `funnel_stage`. Ask about any column you cannot map.
 2. Clean the list. Remove empty rows and exact duplicates. Keep the user's wording. Fix only clear typos, and say which ones you fixed.
 3. Show a preview: the number of prompts, the first 10 rows, and the tags, categories, countries and stages used. Ask for a yes.
-4. Call `add_team_prompts` with up to 1,000 prompts per call.
+4. Call the `add_team_prompts` tool with up to 1,000 prompts per call.
 
-Each item is a plain string or an object:
+Each item is a plain string or an object. Example arguments:
 
-```python
-TEAM = 123
-res = await call_tool("add_team_prompts", {
-    "team_id": TEAM,
-    "prompts": [
-        "best crm for small law firms",
-        {"prompt": "Is Acme CRM good for law firms?", "tags": ["legal"], "funnel_stage": "MOFU"},
-        {"prompt": "best bedsheets for hot sleepers", "category": "Home > Bedding > Bedsheets", "country": "United Kingdom"},
-    ],
-})
-return res
+```json
+{
+  "team_id": 123,
+  "prompts": [
+    "best crm for small law firms",
+    {"prompt": "Is Acme CRM good for law firms?", "tags": ["legal"], "funnel_stage": "MOFU"},
+    {"prompt": "best bedsheets for hot sleepers", "category": "Home > Bedding > Bedsheets", "country": "United Kingdom"}
+  ]
+}
 ```
 
 - `tags`: tag names. Zerply creates the tags the team does not have.

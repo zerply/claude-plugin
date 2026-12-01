@@ -51,7 +51,9 @@ Start a session, run `/mcp`, select `zerply` and sign in to Zerply.
 
 ## How the connector works
 
-The connector has three tools. `search` finds Zerply operations, and `get_schema` shows their parameters. `execute` runs a short Python script that Claude writes. The script runs in a sandbox on Zerply's servers, not on your computer. It can only call Zerply operations for your account. It has no file system, network or shell access.
+Claude reads your data through three connector tools. `search` finds Zerply read operations, and `get_schema` shows their parameters. `execute` runs a short Python script that Claude writes. The script runs in a sandbox on Zerply's servers, not on your computer. It can only call Zerply read operations for your account. It has no file system, network or shell access.
+
+Each action that changes data, such as publishing a blog or adding prompts, is its own connector tool. Claude apps can ask you to approve each of these calls.
 
 ## Data and privacy
 

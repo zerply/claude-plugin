@@ -11,13 +11,15 @@ The Zerply connector gives you the user's live workspace. This skill explains ho
 
 ## How the connector works
 
-The connector has three tools. The 50+ Zerply operations are not separate tools. You run them from a script.
+The connector reads data through three tools. The 30+ read operations are not separate tools. You run them from a script.
 
 1. `search` finds operations by keyword. Example: `search(query="citation decay")`.
 2. `get_schema` gives the parameters of the operations you name. Example: `get_schema(tools=["get_citation_decay"])`.
-3. `execute` runs async Python on Zerply's server. Call operations with `await call_tool(name, params)` and `return` the value you need.
+3. `execute` runs async Python on Zerply's server. Call read operations with `await call_tool(name, params)` and `return` the value you need.
 
-`references/operations.md` lists every operation with its main parameters. Read it when you need an operation that you do not know. Use `get_schema` when you need the exact parameter types.
+Each operation that changes data is its own connector tool, such as `publish_blog` or `add_team_prompts`. Call it directly with its arguments. `execute` cannot call these operations, and `search` does not list them. The connector marks them as destructive, so the user's app can ask for approval before each call.
+
+`references/operations.md` lists every operation with its main parameters. Read it when you need an operation that you do not know. Use `get_schema` for the exact parameter types of a read operation. A write tool shows its own parameters.
 
 ```python
 teams = await call_tool("get_my_teams", {})
@@ -30,7 +32,7 @@ return teams["result"]
 - The sandbox runs a subset of Python. Merge dicts with `{**a, **b}`. The `a | b` form fails.
 - The script has no clock. `datetime.date.today()` fails. Work out dates from today's date in the conversation and pass them as `YYYY-MM-DD` strings. Leave dates out to get the defaults.
 - An operation that returns a list or a string comes back wrapped as `{"result": value}`. An operation that returns an object comes back as that object, often with a `data` key. Read the wrapper before you read the fields.
-- An operation error stops the whole script. `try` and `except` do not catch it. Put a call that can fail in its own `execute` call, such as a write or a call with an ID you are not sure of. Then a failure does not lose the reads before it.
+- An operation error stops the whole script. `try` and `except` do not catch it. Put a call that can fail in its own `execute` call, such as a call with an ID you are not sure of, or a Signals call. Then a failure does not lose the reads before it.
 - Run reads that do not depend on each other at the same time with `asyncio.gather`.
 - Return only what you need. Answers, blog bodies and landing page files are large. Filter, count and slice in the script before you return.
 

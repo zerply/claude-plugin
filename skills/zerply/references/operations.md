@@ -1,6 +1,6 @@
 # Zerply operations
 
-Call these from the connector's `execute` tool with `await call_tool(name, params)`. Use `get_schema` for exact types. Dates are `YYYY-MM-DD`. "Write" marks an operation that changes data.
+Run read operations inside the connector's `execute` tool with `await call_tool(name, params)`, and use `get_schema` for their exact types. "Write" marks an operation that changes data. Each write is its own connector tool: call it directly, not from `execute`. Dates are `YYYY-MM-DD`.
 
 ## Teams and platforms
 

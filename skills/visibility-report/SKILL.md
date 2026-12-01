@@ -5,7 +5,7 @@ description: Build an AI visibility report for a Zerply team. Covers mention rat
 
 # AI visibility report
 
-Use the Zerply connector. Run operations inside its `execute` tool with `await call_tool(name, params)`. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
+Use the Zerply connector. Run read operations inside its `execute` tool with `await call_tool(name, params)`. Call each operation that changes data as its own connector tool. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
 
 ## 1. Set the scope
 

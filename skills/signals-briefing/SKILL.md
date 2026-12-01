@@ -5,7 +5,7 @@ description: Read and act on Zerply Signals, the fortnightly AI visibility brief
 
 # Signals briefing
 
-Use the Zerply connector. Run operations inside its `execute` tool with `await call_tool(name, params)`. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
+Use the Zerply connector. Run read operations inside its `execute` tool with `await call_tool(name, params)`. Call each operation that changes data as its own connector tool. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
 
 Signals is a report that Zerply writes every two weeks for each team. It has a verdict, the wins since the last report, the gaps, how AI describes the brand, off-page findings, and prioritized recommendations.
 

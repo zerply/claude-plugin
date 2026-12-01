@@ -5,7 +5,7 @@ description: Analyze how AI shopping answers show an e-commerce brand's products
 
 # Shopping visibility
 
-Use the Zerply connector. Run operations inside its `execute` tool with `await call_tool(name, params)`. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
+Use the Zerply connector. Run read operations inside its `execute` tool with `await call_tool(name, params)`. Call each operation that changes data as its own connector tool. If you do not know the team yet, call `get_my_teams` and confirm the domain with the user. The `zerply` skill has the full connector rules.
 
 These operations work only for teams that Zerply marks as e-commerce stores with a synced catalog, for example from Shopify. If they fail for a team, tell the user that the team is not set up as a store, and use the `visibility-report` skill instead.
 

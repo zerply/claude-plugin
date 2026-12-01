@@ -1,0 +1,16 @@
+{
+  "name": "zerply",
+  "description": "Zerply's plugin for AI search visibility, citations, tracked prompts and Foundry content.",
+  "owner": {
+    "name": "Zerply",
+    "email": "hello@zerply.ai",
+    "url": "https://zerply.ai"
+  },
+  "plugins": [
+    {
+      "name": "zerply",
+      "source": "./",
+      "description": "AI visibility reports, citation decay, tracked prompts, agency pitches, and Foundry blogs and landing pages from your Zerply workspace."
+    }
+  ]
+}

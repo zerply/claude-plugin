@@ -1,0 +1,34 @@
+{
+  "name": "zerply",
+  "displayName": "Zerply",
+  "version": "1.0.0",
+  "description": "See how ChatGPT, Claude, Gemini, Perplexity, Copilot and Google AI answers talk about your brand, and act on it. Report on mention rate and share of voice, find cited pages that lose citations, manage tracked prompts, run agency pitch scans, and write and publish blogs and landing pages with your Zerply workspace.",
+  "author": {
+    "name": "Zerply",
+    "email": "hello@zerply.ai",
+    "url": "https://zerply.ai"
+  },
+  "homepage": "https://zerply.ai/docs/mcp/",
+  "repository": "https://github.com/zerply/claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "zerply",
+    "ai-visibility",
+    "geo",
+    "aeo",
+    "seo",
+    "share-of-voice",
+    "citations",
+    "content",
+    "landing-pages",
+    "agency"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://zerply.ai/docs/mcp/",
+  "supportUrl": "https://github.com/zerply/claude-plugin/issues",
+  "privacyPolicyUrl": "https://zerply.ai/privacy-policy/",
+  "termsOfServiceUrl": "https://zerply.ai/terms-of-service/",
+  "network": {
+    "hosts": ["api.zerply.ai"]
+  }
+}

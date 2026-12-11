@@ -19,36 +19,16 @@ A team viewer can only read prompts. Confirm the exact prompt text with the user
 
 ## Read the current prompts
 
-```python
-TEAM = 123
-res = await call_tool("list_team_prompts", {"team_id": TEAM, "limit": 200, "offset": 0})
-return [
-    {k: p[k] for k in ("id", "prompt", "funnel_stage", "tags", "country", "category", "total_mentions")}
-    for p in res["result"]
-]
-```
-
-Page with `offset` until a page has fewer rows than `limit`. Use `status: "archived"` to list archived prompts.
+Read them with `list_team_prompts` inside `execute`. Pass `team_id` and a `limit` of up to 200, and page with `offset` until a page has fewer rows than `limit`. Return only the fields you need, such as `id`, `prompt`, `funnel_stage`, `tags`, `country`, `category` and `total_mentions`. Set `status` to `archived` to list archived prompts.
 
 ## Add or import prompts
 
-1. Get the prompts from the user: a list in chat, a pasted table, or a file. For a CSV or spreadsheet, map its columns to `prompt`, `tags`, `category`, `country` and `funnel_stage`. Ask about any column you cannot map.
+1. Get the prompts from the user, as a list or a table. For a table, map its columns to `prompt`, `tags`, `category`, `country` and `funnel_stage`. Ask about any column you cannot map.
 2. Clean the list. Remove empty rows and exact duplicates. Keep the user's wording. Fix only clear typos, and say which ones you fixed.
 3. Show a preview: the number of prompts, the first 10 rows, and the tags, categories, countries and stages used. Ask for a yes.
-4. Call the `add_team_prompts` tool with up to 1,000 prompts per call.
+4. Call the `add_team_prompts` tool with `team_id` and up to 1,000 prompts per call.
 
-Each item is a plain string or an object. Example arguments:
-
-```json
-{
-  "team_id": 123,
-  "prompts": [
-    "best crm for small law firms",
-    {"prompt": "Is Acme CRM good for law firms?", "tags": ["legal"], "funnel_stage": "MOFU"},
-    {"prompt": "best bedsheets for hot sleepers", "country": "United Kingdom"}
-  ]
-}
-```
+Each item in `prompts` is the prompt text, or an object with `prompt` and any of these fields:
 
 - `tags`: tag names. Zerply creates the tags the team does not have.
 - `category`: a category path. List the levels from broad to narrow, such as Home, then Bedding, then Bedsheets, and put a greater-than sign with a space on each side between two levels. Zerply creates missing categories and adds the last part as a tag. Store teams use categories for product prompts.

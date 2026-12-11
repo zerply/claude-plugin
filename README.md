@@ -27,25 +27,16 @@ The plugin runs no code on your computer. It has no hooks, scripts or local serv
 | `foundry-css` | "Write custom CSS so our Foundry blog matches our main site." |
 | `zerply` | Connection rules and the full list of operations. Claude loads it for any Zerply request. |
 
-In Claude Code, you can also run a skill as a command, for example `/zerply:visibility-report`.
+In Claude Code, each skill is also available as a slash command with the `zerply` prefix.
 
 ## Requirements
 
 - A Zerply account with at least one workspace. Start at https://zerply.ai.
 - A Claude plan that supports plugins, or Claude Code.
 
-## Install
+## Get started
 
-**Claude apps (web, desktop and Cowork).** Add Zerply from the plugin directory. Then open the plugin, connect the Zerply connector, and sign in to Zerply in the browser window that opens.
-
-**Claude Code.** Add this repository as a marketplace and install the plugin:
-
-```bash
-claude plugin marketplace add zerply/claude-plugin
-claude plugin install zerply@zerply
-```
-
-Start a session, run `/mcp`, select `zerply` and sign in to Zerply.
+Add Zerply from the plugin directory in Claude, Cowork or Claude Code. Then connect the Zerply connector and sign in to Zerply in the browser window that opens. In Claude Code, sign in to the `zerply` server from the list of MCP servers.
 
 **Check the connection.** Ask Claude: "List my Zerply workspaces." If the answer shows your real domains, the plugin works.
 

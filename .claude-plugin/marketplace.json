@@ -3,7 +3,6 @@
   "description": "Zerply's plugin for AI search visibility, citations, tracked prompts and Foundry content.",
   "owner": {
     "name": "Zerply",
-    "email": "hello@zerply.ai",
     "url": "https://zerply.ai"
   },
   "plugins": [

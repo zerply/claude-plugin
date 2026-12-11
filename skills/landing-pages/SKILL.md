@@ -18,7 +18,7 @@ res = await call_tool("get_landing_page_rules", {})
 return res["result"]
 ```
 
-The rules were written for the builder inside Zerply. Their first section maps those tool names to the connector's operations. Things the rules mention that do not exist here, such as `/workspace`, `load_skill` and `review_code_page`, do not apply.
+The rules were written for the builder inside Zerply. Their first section maps those tool names to the connector's operations. Parts of the rules that name tools or folders the connector does not have do not apply.
 
 ## 2. Get the brief
 

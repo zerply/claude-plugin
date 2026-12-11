@@ -22,7 +22,7 @@ return blogs
 ## Write a new blog
 
 1. **Agree on the brief**: topic, primary keyword, audience, and the questions the article must answer. If the article targets tracked prompts, read them with `list_team_prompts` and answer those questions directly.
-2. **Write the draft in chat first.** Use Markdown. Put the direct answer in the first paragraph. Use clear H2 sections, lists and tables where they help. Write images as `![descriptive alt text](url)`. Add 3 to 5 FAQs. Do not invent facts, prices, numbers or quotes about the user's company. Ask for them.
+2. **Write the draft in chat first.** Use Markdown. Put the direct answer in the first paragraph. Use clear H2 sections, lists and tables where they help. Add each image as a Markdown image with descriptive alt text. Add 3 to 5 FAQs. Do not invent facts, prices, numbers or quotes about the user's company. Ask for them.
 3. **Get approval** for the draft, the title, the slug, the meta title (about 60 characters) and the meta description (about 155 characters).
 4. **Save it as an unpublished draft.** Call these connector tools in order:
    1. `create_blank_blog` with `team_id`. The result has the new `blog_id`.

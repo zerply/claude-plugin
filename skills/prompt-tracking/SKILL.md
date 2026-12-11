@@ -45,13 +45,13 @@ Each item is a plain string or an object. Example arguments:
   "prompts": [
     "best crm for small law firms",
     {"prompt": "Is Acme CRM good for law firms?", "tags": ["legal"], "funnel_stage": "MOFU"},
-    {"prompt": "best bedsheets for hot sleepers", "category": "Home > Bedding > Bedsheets", "country": "United Kingdom"}
+    {"prompt": "best bedsheets for hot sleepers", "country": "United Kingdom"}
   ]
 }
 ```
 
 - `tags`: tag names. Zerply creates the tags the team does not have.
-- `category`: a path such as `Home > Bedding > Bedsheets`. Zerply creates missing categories and adds the last part as a tag. Store teams use categories for product prompts.
+- `category`: a category path. List the levels from broad to narrow, such as Home, then Bedding, then Bedsheets, and put a greater-than sign with a space on each side between two levels. Zerply creates missing categories and adds the last part as a tag. Store teams use categories for product prompts.
 - `country`: a full English country name, such as `United Kingdom`. The top-level `country` applies to items that do not set their own. Leave both out to use the team's country.
 - `funnel_stage`: `TOFU`, `MOFU` or `BOFU`. Leave it out and Zerply sets it.
 

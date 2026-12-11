@@ -7,7 +7,6 @@ description: Write custom CSS for a Zerply Foundry site, which serves the team's
 
 Zerply Foundry serves the team's hub, blog and landing pages on the customer's domain. Teams paste CSS into **Foundry → Control Panel → Branding → Custom CSS**. Your job is to write that CSS.
 
-Human spec: https://zerply.ai/docs/foundry-custom-css/
 
 ## Before you write
 
@@ -18,7 +17,7 @@ Human spec: https://zerply.ai/docs/foundry-custom-css/
 ## Output rules
 
 - Return **only CSS** unless the user asks for an explanation.
-- CSS only. No JavaScript, HTML, or `<link>` tags.
+- CSS only. No JavaScript and no HTML.
 - `@import` and `@font-face` are allowed. `@import` must be the first line.
 - Prefer CSS variables on `[data-foundry-tenant]`, then `[data-foundry-*]` selectors.
 - Never target Tailwind class names (`px-8`, `text-3xl`, `bg-card`). They can change.
@@ -27,19 +26,12 @@ Human spec: https://zerply.ai/docs/foundry-custom-css/
 
 ## How CSS is applied
 
-Injected after Foundry defaults and the site CSS. Equal specificity in custom CSS wins. Root markup:
+Injected after Foundry defaults and the site CSS. Equal specificity in custom CSS wins. Every page has this structure:
 
-```html
-<html data-color-scheme="light|dark">
-  <div data-foundry-tenant>
-    <header data-foundry-region="header">...</header>
-    <main data-foundry-region="main">
-      <!-- data-foundry-page on the content wrapper -->
-    </main>
-    <footer data-foundry-region="footer">...</footer>
-  </div>
-</html>
-```
+- The root element has `data-color-scheme` set to `light` or `dark`.
+- Inside it, `[data-foundry-tenant]` wraps the whole site.
+- Inside that are three regions: `[data-foundry-region="header"]`, `[data-foundry-region="main"]` and `[data-foundry-region="footer"]`.
+- In the main region, the content wrapper has `[data-foundry-page]`.
 
 Dark overrides: `[data-color-scheme="dark"] [data-foundry-tenant] { ... }`
 
@@ -82,15 +74,15 @@ Light theme inverts the footer logo so dark marks stay visible on the dark bar. 
 
 ## Pages: `[data-foundry-page]`
 
-| Value | URL |
+| Value | Page |
 | --- | --- |
-| `hub` | `/{base_path}` |
-| `code` | `/{base_path}/{slug}` (landing pages) |
-| `blog-index` | `/{base_path}/blog` |
-| `blog-all` | `/{base_path}/blog/all` |
-| `blog-post` | `/{base_path}/blog/{slug}` |
-| `authors` | `/{base_path}/blog/authors` |
-| `author` | `/{base_path}/blog/authors/{username}` |
+| `hub` | The site's base path |
+| `code` | A landing page, at its slug under the base path |
+| `blog-index` | The blog home, at `blog` under the base path |
+| `blog-all` | All articles, at `blog/all` under the base path |
+| `blog-post` | One article, at its slug under `blog` |
+| `authors` | The author list, at `blog/authors` under the base path |
+| `author` | One author, at their username under `blog/authors` |
 
 ## Header parts: `[data-foundry-region="header"]`
 
@@ -111,11 +103,11 @@ With a logo for dark backgrounds, the header has two logos: `[data-foundry-logo=
 | `pages` | Hub landing-page grid |
 | `empty` | Empty hub |
 | `featured` | Blog index hero post |
-| `category` | Blog index category (`data-foundry-category="{slug}"`) |
+| `category` | Blog index category, with `data-foundry-category` set to the category slug |
 
 Also: `[data-foundry-part="heading"]`, `subheading`, `recommended`, `category-pills`, `filters`, `search`, `pagination`, `breadcrumbs`, `profile`
 
-Cards: `[data-foundry-card="blog|landing|author"]`
+Cards: `[data-foundry-card="blog"]`, `[data-foundry-card="landing"]` and `[data-foundry-card="author"]`
 
 ## Blog post parts: `[data-foundry-page="blog-post"]`
 
@@ -128,17 +120,15 @@ Article body is markdown HTML inside `[data-foundry-part="body"]` (`.prose`):
 - Callouts use `[data-foundry-part="callout"]` with `callout-title` and `callout-body`.
 - Pros and cons use `[data-foundry-part="pros-cons"]` with `pros-cons-column`, `pros-cons-title` and `pros-cons-body`.
 
-CTAs: `[data-foundry-cta="inline|sidebar|bottom"]` with inner `[data-foundry-part="card"]`.
+CTAs: `[data-foundry-cta="inline"]`, `[data-foundry-cta="sidebar"]` and `[data-foundry-cta="bottom"]`, each with an inner `[data-foundry-part="card"]`.
 
 Gated landing page results open in `[data-foundry-part="gate-modal"]`.
 
 ## Examples
 
 ```css
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
-
 [data-foundry-tenant] {
-  --foundry-font-sans: "Inter", sans-serif;
+  --foundry-font-sans: Georgia, "Times New Roman", serif;
   --foundry-header-bg: #0f172a;
   --foundry-header-border: #1e293b;
 }
@@ -148,6 +138,6 @@ Gated landing page results open in `[data-foundry-part="gate-modal"]`.
 }
 
 [data-foundry-page="blog-post"] [data-foundry-part="body"] {
-  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
 }
 ```

@@ -56,7 +56,7 @@ Run read operations inside the connector's `execute` tool with `await call_tool(
 | `get_blog` | `team_id`, `blog_id` | Full article body and metadata. |
 | `create_blank_blog` (write) | `team_id`, `visibility` (`private`, `team`) | Starts an unpublished draft. |
 | `update_blog_meta` (write) | `team_id`, `blog_id`, `topic`, `slug`, `meta_title`, `meta_description`, `visibility`, `author_id`, `category_id`, `published_at`, `updated_at`, `faqs`, `redirect_old_slug` | `faqs` is a list of `{question, answer}`. A live blog is refreshed. |
-| `update_blog_content` (write) | `team_id`, `blog_id`, `blog_content` | Replaces the whole body. Markdown. Images as `![alt text](url)`. |
+| `update_blog_content` (write) | `team_id`, `blog_id`, `blog_content` | Replaces the whole body. Markdown, with images as Markdown images. |
 | `update_blog_featured_image` (write) | `team_id`, `blog_id`, `featured_image_url`, `featured_image_alt` | Alt text up to 255 characters. |
 | `get_blog_search_traffic` | `team_id`, `blog_id` | Search Console clicks and impressions for the last 90 days. |
 | `publish_blog` (write) | `team_id`, `blog_id` | Puts the blog on the public site. |
@@ -70,7 +70,7 @@ Run read operations inside the connector's `execute` tool with `await call_tool(
 | `get_landing_page_rules` | none | Rules for React and Tailwind landing pages. Read once before you write a page. |
 | `get_landing_pages` | `team_id` | Title, slug and status of each page. |
 | `get_landing_page` | `team_id`, `landing_page_id` | Source files of the latest version. |
-| `get_foundry_slots` | `team_id` | Lead form and CTA IDs for `<LeadForm>`, `<Gate>` and `<Cta>`. |
+| `get_foundry_slots` | `team_id` | Lead form and CTA IDs for the LeadForm, Gate and Cta components. |
 | `build_landing_page` | `team_id`, `files` | Builds without saving. Returns `ok`, `errors`, `warnings` and desktop and mobile `screenshots`. |
 | `save_landing_page` (write) | `team_id`, `files`, `message`, `landing_page_id`, `title` | Saves a new version. Leave `landing_page_id` empty and pass `title` to create a page. The live page does not change. |
 | `get_landing_page_versions` | `team_id`, `landing_page_id` | Saved versions, newest first. |

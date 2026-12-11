@@ -22,7 +22,7 @@ return await call_tool("list_pitches", {})
 Each step runs in the background on Zerply. Check `get_pitch_status` in a new `execute` call after some time. Do not start a step before the step before it is done. While you wait, tell the user what Zerply is doing.
 
 1. **Confirm the details.** Ask for the prospect's domain and the market country, as a full English name such as `United Kingdom`. The default is `United States`. A brand color in hex is optional. Tell the user that the pitch counts against the agency's pitch quota, and get a yes.
-2. **Create the pitch.** Call the `create_pitch` tool with arguments such as `{"domain": "example.com", "country": "United Kingdom"}`. Keep the returned `id`. It is the pitch's `team_id`.
+2. **Create the pitch.** Call the `create_pitch` tool with the prospect's `domain` and the `country`. Keep the returned `id`. It is the pitch's `team_id`.
 3. **Wait for preparation.** Zerply finds competitors and writes brand guidelines. Call `get_pitch_status` until `preparing` is `false`.
 4. **Get prompt ideas.** Call the `suggest_pitch_prompts` tool. Zerply writes up to 30 prompts in a few minutes. These replace all prompts the pitch has now. Call `get_pitch_status` until `suggestions` is `completed`. If it is `failed`, call the `suggest_pitch_prompts` tool again.
 5. **Review the prompts (optional).** Read them with `list_team_prompts`. Change them with `add_team_prompts` and `update_team_prompt` if the user asks. The first 30 prompts are free. More prompts use the agency's AI response pool when the pitch runs.
@@ -65,4 +65,4 @@ Write it for a sales meeting. Keep it short and specific:
 4. **What AI says about them**: positive sentiment, accuracy problems, and one or two short quotes.
 5. **The opportunity**: 3 concrete actions the agency would take, tied to the gaps above.
 
-To convert a pitch to a client or to delete it, the user works in the Zerply app at https://app.zerply.ai.
+To convert a pitch to a client or to delete it, the user works in the Zerply app.

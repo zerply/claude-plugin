@@ -29,7 +29,7 @@ return teams["result"]
 ### Rules for execute scripts
 
 - Only `call_tool` is in scope. `import json` and `import asyncio` work. The script has no file system, network or shell.
-- The sandbox runs a subset of Python. Merge dicts with `{**a, **b}`. The `a | b` form fails.
+- The sandbox runs a subset of Python. Merge dicts with `{**a, **b}`. The dict union operator fails.
 - The script has no clock. `datetime.date.today()` fails. Work out dates from today's date in the conversation and pass them as `YYYY-MM-DD` strings. Leave dates out to get the defaults.
 - An operation that returns a list or a string comes back wrapped as `{"result": value}`. An operation that returns an object comes back as that object, often with a `data` key. Read the wrapper before you read the fields.
 - An operation error stops the whole script. `try` and `except` do not catch it. Put a call that can fail in its own `execute` call, such as a call with an ID you are not sure of, or a Signals call. Then a failure does not lose the reads before it.
@@ -94,7 +94,7 @@ Load the matching skill for a full workflow:
 
 ## When something fails
 
-- `Unauthorized: Session is missing or expired`: the user must connect again. In Claude Code, run `/mcp` and sign in to Zerply. In Claude apps, open the Zerply plugin and connect the Zerply connector. Linked apps are listed at https://app.zerply.ai/mcp.
+- `Unauthorized: Session is missing or expired`: the user must sign in again. In Claude Code, they sign in to the `zerply` server again from the list of MCP servers. In Claude apps, they open the Zerply plugin and connect the Zerply connector again. Zerply lists linked apps on the MCP page of the Zerply app.
 - `You do not have access to team_id`: call `get_my_teams` again and use an ID from it.
 - Empty AI traffic, or `is_connected` false: the team has not connected Cloudflare in Zerply.
 - `AI Visibility tracking is required for Signals` or `Signals requires a Starter or higher plan`: the team cannot use Signals. Call Signals operations in their own `execute` call so this error does not stop other reads.
@@ -103,4 +103,3 @@ Load the matching skill for a full workflow:
 - Shopping operations fail on teams that are not e-commerce stores.
 - Never show OAuth tokens, client secrets or passwords.
 
-Setup guide: https://zerply.ai/docs/mcp/

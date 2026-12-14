@@ -36,7 +36,7 @@ In Claude Code, each skill is also available as a slash command with the `zerply
 
 ## Get started
 
-Add the [Zerply plugin from Claude's plugin directory](https://claude.ai/customize/plugins/id/2e6e3978-10b7-4f7d-8f37-ca50df0c68bb%40anthropic-plugin-directory). Then connect the Zerply connector and sign in to Zerply in the browser window that opens. Claude Code loads the plugin from your Claude account when you sign in with the same account. In Claude Code, sign in to the `zerply` server from the list of MCP servers.
+Add the Zerply plugin from Claude's plugin directory. Then connect the Zerply connector and sign in to Zerply in the browser window that opens. Claude Code loads the plugin from your Claude account when you sign in with the same account. In Claude Code, sign in to the `zerply` server from the list of MCP servers.
 
 **Check the connection.** Ask Claude: "List my Zerply workspaces." If the answer shows your real domains, the plugin works.
 

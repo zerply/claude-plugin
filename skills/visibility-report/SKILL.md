@@ -16,51 +16,13 @@ Use the Zerply connector. Run read operations inside its `execute` tool with `aw
 
 ## 2. Collect the data in one script
 
-Replace the team ID and the dates.
+In one `execute` script:
 
-```python
-import asyncio
-TEAM = 123
-CUR = {"from_date": "2026-11-23", "to_date": "2026-11-29"}
-PREV = {"from_date": "2026-11-16", "to_date": "2026-11-22"}
+1. Call `list_available_answer_engines` for the platform IDs and names.
+2. Run these reads together with `asyncio`: `get_ai_visibility_analytics` for the current period and for the comparison period, both with `group_by` set to `week`, and `list_team_prompts` with a `limit` of 200.
+3. Call `get_ai_visibility_analytics` once for each platform from step 1, with its `answer_engine_id`, the current period and `group_by` set to `month`. Run these calls together too.
 
-engines = (await call_tool("list_available_answer_engines", {}))["result"]
-cur, prev, prompts = await asyncio.gather(
-    call_tool("get_ai_visibility_analytics", {"team_id": TEAM, "group_by": "week", **CUR}),
-    call_tool("get_ai_visibility_analytics", {"team_id": TEAM, "group_by": "week", **PREV}),
-    call_tool("list_team_prompts", {"team_id": TEAM, "limit": 200}),
-)
-per_engine = await asyncio.gather(*[
-    call_tool("get_ai_visibility_analytics", {"team_id": TEAM, "group_by": "month", "answer_engine_id": e["id"], **CUR})
-    for e in engines
-])
-
-def totals(resp):
-    out = {}
-    for domain, rows in resp["data"].items():
-        n = len(rows) or 1
-        out[domain] = {
-            "is_competitor": rows[0]["is_competitor"] if rows else None,
-            "mention_rate": round(sum(r["mention_rate"] for r in rows) / n, 1),
-            "citation_rate": round(sum(r["citation_rate"] for r in rows) / n, 1),
-            "share_of_voice": round(sum(r["avg_share_of_voice"] for r in rows) / n, 1),
-            "mentions": sum(r["total_mention_count"] for r in rows),
-        }
-    return out
-
-return {
-    "current": totals(cur),
-    "previous": totals(prev),
-    "trend": {d: [(r["period"], r["mention_rate"]) for r in rows] for d, rows in cur["data"].items()},
-    "perception": cur["brand_perception"],
-    "prompt_counts": cur["prompt_counts"],
-    "per_engine": {e["name"]: totals(r) for e, r in zip(engines, per_engine)},
-    "prompts": [
-        {k: p[k] for k in ("id", "prompt", "funnel_stage", "total_mentions", "avg_share_of_voice", "positive_sentiment_rate", "tags")}
-        for p in prompts["result"]
-    ],
-}
-```
+Sum up each analytics response in the script before you return it. For each brand domain in `data`, return `is_competitor`, the mean of `mention_rate`, `citation_rate` and `avg_share_of_voice` over its rows rounded to one decimal place, and the sum of `total_mention_count`. Also return the `mention_rate` of each period for the trend, and `brand_perception` and `prompt_counts` from the current period. For each prompt, return `id`, `prompt`, `funnel_stage`, `total_mentions`, `avg_share_of_voice`, `positive_sentiment_rate` and `tags`.
 
 The period averages are simple means of the period rows. Say so if you show them. For an exact figure over the whole range, call again with `group_by: "month"` on a range inside one month.
 

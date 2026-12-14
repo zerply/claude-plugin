@@ -13,10 +13,7 @@ Signals is a report that Zerply writes every two weeks for each team. It has a v
 
 Call Signals operations in their own `execute` call. They fail on teams without Signals, and a failure stops the whole script.
 
-```python
-TEAM = 123
-return await call_tool("get_latest_signal", {"team_id": TEAM})
-```
+Call `get_latest_signal` with `team_id`.
 
 - `null` means the team has no completed report yet.
 - `AI Visibility tracking is required for Signals` or `Signals requires a Starter or higher plan` means the team cannot use Signals. Tell the user, and offer the `visibility-report` skill instead.

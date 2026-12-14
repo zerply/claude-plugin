@@ -19,30 +19,20 @@ Zerply follows each URL that AI answers cite. For each URL it gives weekly citat
 
 ## 1. Find the pages at risk
 
-Use `scope: "owned"` when the user asks about their own pages. Use `scope: "all"` to see every cited domain, competitors included.
+Set `scope` to `owned` when the user asks about their own pages. Set it to `all` to see every cited domain, competitors included.
 
-```python
-import asyncio
-TEAM = 123
-owned, soonest = await asyncio.gather(
-    call_tool("get_citation_decay", {"team_id": TEAM, "scope": "owned", "per_page": 100}),
-    call_tool("get_citation_decay", {"team_id": TEAM, "scope": "owned", "sort_by": "days_to_half", "sort_dir": "asc", "per_page": 20}),
-)
-def row(m):
-    return {k: m[k] for k in ("url", "title", "status", "total_citations", "peak_citations", "peak_week", "half_life_days", "days_to_half", "last_cited")}
-return {
-    "summary": owned["summary"],
-    "pagination": owned["pagination"],
-    "past_peak": [row(m) for m in owned["metrics"] if m["status"] in ("decaying", "decayed")],
-    "due_soon": [row(m) for m in soonest["metrics"] if m["status"] == "decaying"],
-}
-```
+In one `execute` script, run two calls together with `asyncio`:
+
+- `get_citation_decay` with `scope` set to `owned` and `per_page` set to 100. Return `summary`, `pagination` and the URLs whose `status` is `decaying` or `decayed`.
+- `get_citation_decay` with `scope` set to `owned`, `sort_by` set to `days_to_half`, `sort_dir` set to `asc` and `per_page` set to 20. Return the URLs whose `status` is `decaying`. These lose citations soonest.
+
+For each URL, return only `url`, `title`, `status`, `total_citations`, `peak_citations`, `peak_week`, `half_life_days`, `days_to_half` and `last_cited`.
 
 Add `answer_engine_id` to look at one AI platform. Get the IDs from `list_available_answer_engines`. Change `weeks` (8 to 104) for a shorter or longer history. The default is 52.
 
 ## 2. Explain what replaced them
 
-For the 3 to 5 most important decaying or decayed URLs, call `get_citation_displacement` with the URL. It lists the URLs that gained citations on the same prompts after the page peaked. Run the calls together with `asyncio.gather`.
+For the 3 to 5 most important decaying or decayed URLs, call `get_citation_displacement` with the URL. It lists the URLs that gained citations on the same prompts after the page peaked. Run the calls together with the `gather` function of `asyncio`.
 
 Look at what the replacing pages have in common: newer dates, a different format such as a list or a comparison, a stronger domain, or a competitor's page. Do not guess at their content. If the user wants a content comparison, read the pages with a web tool if you have one, or say which pages to check.
 

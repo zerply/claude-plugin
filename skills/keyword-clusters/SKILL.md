@@ -9,39 +9,15 @@ Use the Zerply connector. Run read operations inside its `execute` tool with `aw
 
 ## 1. Pick a report
 
-```python
-TEAM = 123
-reports = await call_tool("get_keyword_clusters", {"team_id": TEAM})
-return reports["result"]
-```
+Call `get_keyword_clusters` with `team_id` inside `execute`, and return its `result` list.
 
 Each report has `report_id`, `title`, `seed_keywords`, `location_name`, `total_keywords`, `status` and `created_at`. Use a report whose `status` is `completed`. If the user did not name one, use the newest and say which one you used. If there are no reports, tell the user to run keyword research in Zerply first.
 
 ## 2. Read the clusters and match them to content
 
-```python
-import asyncio
-TEAM = 123
-REPORT = 456
-detail, blogs, pages = await asyncio.gather(
-    call_tool("get_keyword_cluster_details", {"team_id": TEAM, "report_id": REPORT}),
-    call_tool("get_blogs", {"team_id": TEAM}),
-    call_tool("get_landing_pages", {"team_id": TEAM}),
-)
-clusters = sorted(detail["clusters"], key=lambda c: c["total_search_volume"] or 0, reverse=True)
-return {
-    "report": {k: detail[k] for k in ("title", "seed_keywords", "location_name", "total_keywords")},
-    "clusters": [
-        {
-            **{k: c[k] for k in ("cluster_name", "cluster_type", "keyword_count", "total_search_volume", "avg_difficulty")},
-            "top_keywords": c["keywords"][:8],
-        }
-        for c in clusters[:40]
-    ],
-    "blogs": blogs["result"] if isinstance(blogs, dict) and "result" in blogs else blogs,
-    "pages": pages["result"] if isinstance(pages, dict) and "result" in pages else pages,
-}
-```
+In one `execute` script, run these reads together with `asyncio`: `get_keyword_cluster_details` with `team_id` and `report_id`, `get_blogs`, and `get_landing_pages`.
+
+Sort the clusters by `total_search_volume`, highest first, and keep the top 40. For each cluster, return `cluster_name`, `cluster_type`, `keyword_count`, `total_search_volume`, `avg_difficulty` and its first 8 `keywords`. Also return the report's `title`, `seed_keywords`, `location_name` and `total_keywords`, and the title and slug of each blog and landing page.
 
 Each cluster has `cluster_name`, `cluster_type`, `keyword_count`, `total_search_volume`, `avg_difficulty` and its `keywords`. Each keyword has `keyword`, `search_volume`, `difficulty`, `cpc`, `competition` and `main_intent`. Return only the top clusters and a few keywords from each. A report can hold thousands of keywords.
 

@@ -124,20 +124,10 @@ CTAs: `[data-foundry-cta="inline"]`, `[data-foundry-cta="sidebar"]` and `[data-f
 
 Gated landing page results open in `[data-foundry-part="gate-modal"]`.
 
-## Examples
+## Example
 
-```css
-[data-foundry-tenant] {
-  --foundry-font-sans: Georgia, "Times New Roman", serif;
-  --foundry-header-bg: #0f172a;
-  --foundry-header-border: #1e293b;
-}
+To give the site a serif font and a dark header:
 
-[data-foundry-region="header"] [data-foundry-part="link"] {
-  color: #e2e8f0;
-}
-
-[data-foundry-page="blog-post"] [data-foundry-part="body"] {
-  font-size: 1.125rem;
-}
-```
+- On `[data-foundry-tenant]`, set `--foundry-font-sans` to a serif font stack such as Georgia, set `--foundry-header-bg` to a dark color such as `#0f172a`, and set `--foundry-header-border` to `#1e293b`.
+- On `[data-foundry-region="header"] [data-foundry-part="link"]`, set `color` to a light color such as `#e2e8f0`.
+- To make articles easier to read, set `font-size` on `[data-foundry-page="blog-post"] [data-foundry-part="body"]`, for example to `1.125rem`.

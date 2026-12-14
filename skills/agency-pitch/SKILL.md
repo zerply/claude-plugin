@@ -11,11 +11,9 @@ A pitch is a one-day AI visibility scan of a prospect's brand. Each pitch is its
 
 ## Check existing pitches
 
-```python
-return await call_tool("list_pitches", {})
-```
+Call `list_pitches` inside `execute`. It takes no parameters.
 
-`data` lists open pitches with `pitch_status` and `mention_rate`. `meta.can_create` tells if the agency can add a pitch now. If a pitch for the domain already exists, use it and do not create a second one.
+`data` lists open pitches with `pitch_status` and `mention_rate`. `can_create` in `meta` tells if the agency can add a pitch now. If a pitch for the domain already exists, use it and do not create a second one.
 
 ## Run a new pitch
 
@@ -30,28 +28,14 @@ Each step runs in the background on Zerply. Check `get_pitch_status` in a new `e
 
 If the user does not want to wait, stop after any step. Give them the pitch domain, and continue later from `get_pitch_status`.
 
-```python
-return await call_tool("get_pitch_status", {"team_id": 456})
-```
-
 ## Read the results
 
 Set `from_date` to the date in the pitch's `created_at` and `to_date` to today. The default range ends yesterday, so it misses a scan that ran today.
 
-```python
-import asyncio
-PITCH = 456
-DATES = {"from_date": "2026-11-30", "to_date": "2026-12-01"}
-vis, prompts = await asyncio.gather(
-    call_tool("get_ai_visibility_analytics", {"team_id": PITCH, "group_by": "month", **DATES}),
-    call_tool("list_team_prompts", {"team_id": PITCH, "limit": 100}),
-)
-return {
-    "visibility": vis["data"],
-    "perception": vis["brand_perception"],
-    "prompts": [{k: p[k] for k in ("id", "prompt", "funnel_stage", "total_mentions", "avg_share_of_voice", "positive_sentiment_rate")} for p in prompts["result"]],
-}
-```
+In one `execute` script, run these reads together with `asyncio`:
+
+- `get_ai_visibility_analytics` with the pitch's `team_id`, those dates and `group_by` set to `month`. Return `data` and `brand_perception`.
+- `list_team_prompts` with the pitch's `team_id` and a `limit` of 100. For each prompt, return `id`, `prompt`, `funnel_stage`, `total_mentions`, `avg_share_of_voice` and `positive_sentiment_rate`.
 
 Then read a few answers with `get_llm_responses` (`limit: 5`) for the prompts where competitors win, to quote what AI says. If a Signals report exists for the pitch, read it with `get_latest_signal` in its own `execute` call, because it fails when the plan does not include Signals.
 

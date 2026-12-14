@@ -13,27 +13,19 @@ Shopping operations default to the last 29 days and end today. Mention rates cou
 
 ## 1. Overview
 
-Call the overview in its own `execute` call first. It fails on teams that are not stores.
-
-```python
-TEAM = 123
-return await call_tool("get_shopping_visibility_overview", {"team_id": TEAM})
-```
+Call `get_shopping_visibility_overview` with `team_id` in its own `execute` call first. It fails on teams that are not stores.
 
 It gives, for each product category, the brand's mention rate with the change against the previous period, and a leaderboard of tracked brands. It also gives catalog coverage, which is how many catalog products AI answers showed, and the merchants AI answers send shoppers to.
 
 ## 2. Products
 
-```python
-import asyncio
-TEAM = 123
-cats, top, unseen = await asyncio.gather(
-    call_tool("list_catalog_categories", {"team_id": TEAM}),
-    call_tool("list_catalog_products", {"team_id": TEAM, "sort_by": "ai_answers", "sort_order": "desc", "per_page": 20}),
-    call_tool("list_catalog_products", {"team_id": TEAM, "visibility": "not_seen", "availability": "in_stock", "per_page": 50}),
-)
-return {"categories": cats, "top_products": top, "never_shown": unseen}
-```
+In one `execute` script, run these reads together with `asyncio`:
+
+- `list_catalog_categories`
+- `list_catalog_products` with `sort_by` set to `ai_answers`, `sort_order` set to `desc` and `per_page` set to 20, for the products AI answers show most
+- `list_catalog_products` with `visibility` set to `not_seen`, `availability` set to `in_stock` and `per_page` set to 50, for in-stock products that AI never shows
+
+To narrow the results:
 
 - Add `category_id` from `list_catalog_categories` to look at one category.
 - Use `search` to find a product by title.

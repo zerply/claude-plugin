@@ -21,10 +21,7 @@ Each operation that changes data is its own connector tool, such as `publish_blo
 
 The Operations section at the end of this skill lists every operation with its main parameters. Use `get_schema` for the exact parameter types of a read operation. A write tool shows its own parameters.
 
-```python
-teams = await call_tool("get_my_teams", {})
-return teams["result"]
-```
+For example, a script that lists the user's teams calls `get_my_teams` and returns its `result`.
 
 ### Rules for execute scripts
 
@@ -33,18 +30,10 @@ return teams["result"]
 - The script has no clock, so it cannot read today's date. Work out dates from today's date in the conversation and pass them as `YYYY-MM-DD` strings. Leave dates out to get the defaults.
 - An operation that returns a list or a string comes back wrapped as `{"result": value}`. An operation that returns an object comes back as that object, often with a `data` key. Read the wrapper before you read the fields.
 - An operation error stops the whole script. `try` and `except` do not catch it. Put a call that can fail in its own `execute` call, such as a call with an ID you are not sure of, or a Signals call. Then a failure does not lose the reads before it.
-- Run reads that do not depend on each other at the same time with `asyncio.gather`.
+- Run reads that do not depend on each other at the same time with the `gather` function of `asyncio`.
 - Return only what you need. Answers, blog bodies and landing page files are large. Filter, count and slice in the script before you return.
 
-```python
-import asyncio
-TEAM = 123
-current, previous = await asyncio.gather(
-    call_tool("get_ai_visibility_analytics", {"team_id": TEAM, "from_date": "2026-11-23", "to_date": "2026-11-29", "group_by": "week"}),
-    call_tool("get_ai_visibility_analytics", {"team_id": TEAM, "from_date": "2026-11-16", "to_date": "2026-11-22", "group_by": "week"}),
-)
-return {"current": current["data"], "previous": previous["data"]}
-```
+For example, to compare two weeks, one script can call `get_ai_visibility_analytics` twice at the same time, once for each week, and return the `data` of both.
 
 ## Start every session with the team
 
@@ -147,7 +136,7 @@ Run read operations inside `execute`. "Write" marks an operation that changes da
 
 | Operation | Main parameters | Notes |
 | --- | --- | --- |
-| `list_pitches` | none | Open pitches with `pitch_status` and `mention_rate`. `meta.can_create` tells if a new pitch is allowed. |
+| `list_pitches` | none | Open pitches with `pitch_status` and `mention_rate`. `can_create` in `meta` tells if a new pitch is allowed. |
 | `create_pitch` (write) | `domain`, `country` (full English name), `brand_color` | Returns the pitch `id`, which is its `team_id`. Uses the pitch quota. |
 | `get_pitch_status` | `team_id` | `preparing`, `suggestions` (`idle`, `running`, `completed`, `failed`), `prompt_count`, `pitch_status` (`draft`, `running`, `ready`, `failed`). |
 | `suggest_pitch_prompts` (write) | `team_id` | Writes up to 30 prompts in the background. Replaces all current prompts. |

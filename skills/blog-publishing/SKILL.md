@@ -11,11 +11,7 @@ Foundry serves the team's blog on the team's own domain. A live blog changes on 
 
 ## Find a blog
 
-```python
-TEAM = 123
-blogs = await call_tool("get_blogs", {"team_id": TEAM})
-return blogs
-```
+Call `get_blogs` with `team_id` inside `execute`.
 
 `get_blogs` returns metadata only. Match the user's words to the title or slug. Then call `get_blog` with `blog_id` to read the body. Return only the parts you need, because bodies are long.
 
@@ -29,19 +25,7 @@ return blogs
    2. `update_blog_meta` with `team_id`, `blog_id`, `topic`, `slug`, `meta_title`, `meta_description` and `faqs`.
    3. `update_blog_content` with `team_id`, `blog_id` and the complete Markdown body as `blog_content`.
 
-Example arguments for `update_blog_meta`:
-
-```json
-{
-  "team_id": 123,
-  "blog_id": 789,
-  "topic": "How to choose a CRM for a small law firm",
-  "slug": "crm-for-small-law-firms",
-  "meta_title": "How to Choose a CRM for a Small Law Firm",
-  "meta_description": "Compare the features a small law firm needs in a CRM, with costs and a checklist.",
-  "faqs": [{"question": "What does a legal CRM cost?", "answer": "Most cost between ..."}]
-}
-```
+For example, `update_blog_meta` for a new article takes the `team_id`, the new `blog_id`, a `topic` such as "How to choose a CRM for a small law firm", a `slug` such as `crm-for-small-law-firms`, a `meta_title`, a `meta_description` and a list of `faqs`. Each FAQ has a `question` and an `answer`.
 
 5. **Featured image (optional)**: `update_blog_featured_image` with `featured_image_url` and `featured_image_alt` (up to 255 characters). A new image without alt text clears the old alt text.
 6. **Publish only on request.** Tell the user the draft is saved in Zerply and they can review it there. Call `publish_blog` only after a clear yes. The blog must have content.

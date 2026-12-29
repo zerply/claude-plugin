@@ -1,6 +1,6 @@
 ---
 name: zerply
-description: Work with the user's Zerply workspace through the Zerply connector. Use for any request about Zerply data or Zerply actions, such as brand visibility in ChatGPT, Claude, Gemini, Perplexity, Copilot, Google AI Overviews or AI Mode, mention rate, share of voice, competitors, AI crawler traffic, ads in AI answers, tracked prompts, agency pitches, citation decay, Signals reports, keyword clusters, e-commerce catalog visibility, Foundry blogs and landing pages, or problems with the Zerply connection.
+description: Work with the user's Zerply workspace through the Zerply connector. Use for any request about Zerply data or Zerply actions, such as brand visibility in ChatGPT, Claude, Gemini, Perplexity, Copilot, Google AI Overviews or AI Mode, mention rate, share of voice, competitors, AI crawler traffic, Google Search Console queries, clicks and rankings, ads in AI answers, tracked prompts, agency pitches, citation decay, Signals reports, keyword clusters, e-commerce catalog visibility, Foundry blogs and landing pages, or problems with the Zerply connection.
 ---
 
 # Zerply
@@ -52,6 +52,7 @@ Almost every operation needs a `team_id`. Never guess it.
 - Describe how AI talks about the brand with two numbers only: positive sentiment and factual accuracy. These are the numbers users see in Zerply. Do not report "stance".
 - The default date range is the last 7 days and ends yesterday. Shopping operations default to the last 29 days and end today.
 - `group_by` sets the length of each period: `day`, `week` or `month`. It does not split by brand, prompt or platform. Data is always split by brand domain.
+- In Search Console data, `ctr` goes from 0 to 1, so `0.035` means 3.5%. A lower `position` is better. Google leaves out rare queries, so pass `dimensions: []` for totals. The newest 2 to 3 days are usually missing.
 - To compare AI platforms, call once for each `answer_engine_id`. Get the IDs from `list_available_answer_engines`. Do not hard-code them.
 - With each result, give the team domain, the date range and the filters you used.
 
@@ -88,7 +89,7 @@ Load the matching skill for a full workflow:
 - Empty AI traffic, or `is_connected` false: the team has not connected Cloudflare in Zerply.
 - `AI Visibility tracking is required for Signals` or `Signals requires a Starter or higher plan`: the team cannot use Signals. Call Signals operations in their own `execute` call so this error does not stop other reads.
 - `get_latest_signal` returns null: the first report is not ready yet.
-- Search traffic with `connected` false: the team has not connected Google Search Console.
+- Search traffic or `query_search_console` with `connected` false: the team has not connected Google Search Console, or has not picked a property. The user does this in Zerply under Settings → Integrations.
 - Shopping operations fail on teams that are not e-commerce stores.
 - Never show OAuth tokens, client secrets or passwords.
 
@@ -113,6 +114,12 @@ Run read operations inside `execute`. "Write" marks an operation that changes da
 | `get_ai_traffic_analytics` | `team_id`, `from_date`, `to_date`, `bot_name`, `category` (`ai_crawler`, `ai_assistant`, `ai_search`), `operator` | AI crawler visits from Cloudflare: `timeseries`, `crawler_breakdown`, `operator_breakdown`, `top_paths`, `referrals`. Needs the Cloudflare integration. |
 | `get_ads` | `team_id`, `from_date`, `to_date`, `answer_engine_id`, `prompt_id`, `is_competitor_ads` | Sponsored ads seen in AI answers to tracked prompts, by occurrence count. |
 | `get_ad_detail` | `team_id`, `ad_creative_id`, `from_date`, `to_date` | One ad: counts per platform, share of placements, top prompts, matching answers. |
+
+### Google Search Console
+
+| Operation | Main parameters | Notes |
+| --- | --- | --- |
+| `query_search_console` | `team_id`, `start_date`, `end_date`, `dimensions` (`query`, `page`, `country`, `device`, `date`, `searchAppearance`), `filters` (list of `dimension`, `operator`, `expression`), `search_type`, `row_limit` (max 1000), `start_row` | Clicks, impressions, `ctr` and `position` for the whole connected property. Groups by query by default. Countries are 3-letter codes such as `usa`. `has_more` tells if another page exists. |
 
 ### Citations
 
